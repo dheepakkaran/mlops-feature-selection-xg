@@ -44,7 +44,7 @@ What this shows:
 | | Picked noise columns | CV ROC-AUC |
 |---|---|---|
 | Starter way: rank on all rows, then CV | 3 of 8 (`noise_022`, `noise_073`, `noise_075`) | 0.740 |
-| This repo: rank inside each training fold | noise changes from fold to fold, so it can't fool the test fold | 0.727 |
+| This repo: rank inside each training fold | still picks some noise (small data), but chosen on training rows only | 0.727 |
 
 The starter way picks noise columns *because* they happen to correlate with goals on the test rows too, so its score is optimistic. The honest number is lower, and it is the one you would see on new matches.
 
