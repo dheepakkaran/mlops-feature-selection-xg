@@ -1,0 +1,8 @@
+2734 shots, 250 goals, 115 matches, 12 features
+all          AUC 0.740  Brier 0.0746  feats 12
+correlation  AUC 0.747  Brier 0.0742  feats 8
+anova_f      AUC 0.726  Brier 0.0752  feats 8
+mutual_info  AUC 0.734  Brier 0.0759  feats 8
+rfe_logreg   AUC 0.743  Brier 0.0748  feats 8
+l1_logreg    AUC 0.755  Brier 0.0746  feats 8
+leakage drill: {'leaky_auc': 0.7396, 'honest_auc': 0.727, 'leaky_picked_noise': 3, 'honest_noise_share_of_slots': 0.475}

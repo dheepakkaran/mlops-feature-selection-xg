@@ -1,0 +1,16 @@
+{
+  "leaky_auc": 0.7396,
+  "honest_auc": 0.727,
+  "leaky_picked_noise": 3,
+  "honest_noise_share_of_slots": 0.475,
+  "leaky_features": [
+    "angle",
+    "distance",
+    "x",
+    "first_time",
+    "one_on_one",
+    "noise_022",
+    "noise_073",
+    "noise_075"
+  ]
+}
