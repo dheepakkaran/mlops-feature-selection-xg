@@ -1,12 +1,22 @@
 # MLOps Lab 6: Leak-free feature selection for soccer xG
 
-![ci](https://github.com/dheepakkaran/mlops-feature-selection-xg/actions/workflows/ci.yml/badge.svg)
+[![ci](https://github.com/dheepakkaran/mlops-feature-selection-xg/actions/workflows/ci.yml/badge.svg)](https://github.com/dheepakkaran/mlops-feature-selection-xg/actions/workflows/ci.yml)
 
 Course lab: `Labs/Model_Development/Feature_Selection` (Session 9, feature selection).
 The untouched starter notebook and data are in `starter/` (first commit), so every later diff is my work.
 
 **Question:** which of the 12 shot features does an xG model actually need, and how do we pick them *without fooling ourselves*?
 Data: 2,734 shots (250 goals, 115 matches) from StatsBomb open data, FIFA World Cup 2022 and Euro 2024, the same dataset as my earlier labs. I reused it so the work goes into feature selection, not data cleaning.
+
+### Where to find each README item (TA checklist)
+
+| TA asked for | Section |
+|---|---|
+| What to install, with versions | [Install](#install-reader-has-nothing-installed) |
+| How to set up the environment and dependencies | [Install](#install-reader-has-nothing-installed) |
+| Exact steps to run the code | [Run](#run) |
+| What a successful run looks like | [What success looks like](#what-success-looks-like) |
+| The changes made and what they do | [What I changed and why](#what-i-changed-and-why-core-concept-first) |
 
 ## What I changed and why (core concept first)
 
@@ -44,7 +54,7 @@ What this shows:
 | | Picked noise columns | CV ROC-AUC |
 |---|---|---|
 | Starter way: rank on all rows, then CV | 3 of 8 (`noise_022`, `noise_073`, `noise_075`) | 0.740 |
-| This repo: rank inside each training fold | still picks some noise (small data), but chosen on training rows only | 0.727 |
+| This repo: rank inside each training fold | noise still fills about half the slots (47.5%): 100 noise vs 12 real columns on 2,734 rows, but every pick is made on training rows only | 0.727 |
 
 The starter way picks noise columns *because* they happen to correlate with goals on the test rows too, so its score is optimistic. The honest number is lower, and it is the one you would see on new matches.
 
@@ -71,6 +81,10 @@ PYTHONPATH=src python -m xgfs.run  # Windows PowerShell: $env:PYTHONPATH="src"; 
 ```
 
 It takes about 2 minutes on a laptop.
+
+Troubleshooting:
+- `ModuleNotFoundError: No module named 'xgfs'`: run from the repo root with `PYTHONPATH=src` set, as above.
+- `python3.12: command not found`: use `python3 -m venv .venv` if your `python3` is 3.12; other versions may give slightly different numbers.
 
 ## What success looks like
 
@@ -101,6 +115,18 @@ src/xgfs/run.py        runs everything, writes reports + plot
 tests/                 pytest
 starter/               untouched course notebook + data
 ```
+
+## How the work was done
+
+The first commit is the untouched starter. Each change was one branch and one [pull request](https://github.com/dheepakkaran/mlops-feature-selection-xg/pulls?q=is%3Apr), with CI green on each:
+
+| PR | Change |
+|---|---|
+| [#1](https://github.com/dheepakkaran/mlops-feature-selection-xg/pull/1) | leak-free selection pipeline, grouped CV, calibrated probabilities (core concept) |
+| [#2](https://github.com/dheepakkaran/mlops-feature-selection-xg/pull/2) | pytest suite + GitHub Actions |
+| [#3](https://github.com/dheepakkaran/mlops-feature-selection-xg/pull/3) | README |
+| [#4](https://github.com/dheepakkaran/mlops-feature-selection-xg/pull/4) | Lab 6 title + fresh-clone screenshot |
+| [#5](https://github.com/dheepakkaran/mlops-feature-selection-xg/pull/5) | pin scipy / joblib / threadpoolctl (no warnings) |
 
 ## How this lab differs from my Labs 1 to 5
 
