@@ -1,4 +1,4 @@
-# MLOps Lab 5: Leak-free feature selection for soccer xG
+# MLOps Lab 6: Leak-free feature selection for soccer xG
 
 ![ci](https://github.com/dheepakkaran/mlops-feature-selection-xg/actions/workflows/ci.yml/badge.svg)
 
@@ -6,7 +6,7 @@ Course lab: `Labs/Model_Development/Feature_Selection` (Session 9, feature selec
 The untouched starter notebook and data are in `starter/` (first commit), so every later diff is my work.
 
 **Question:** which of the 12 shot features does an xG model actually need, and how do we pick them *without fooling ourselves*?
-Data: 2,734 shots (250 goals, 115 matches) from StatsBomb open data, FIFA World Cup 2022 and Euro 2024, the same dataset as my Labs 1 to 4. I reused it so the work goes into feature selection, not data cleaning.
+Data: 2,734 shots (250 goals, 115 matches) from StatsBomb open data, FIFA World Cup 2022 and Euro 2024, the same dataset as my earlier labs. I reused it so the work goes into feature selection, not data cleaning.
 
 ## What I changed and why (core concept first)
 
@@ -85,6 +85,10 @@ l1_logreg    AUC 0.755  Brier 0.0746  feats 8
 leakage drill: {'leaky_auc': 0.7396, 'honest_auc': 0.727, 'leaky_picked_noise': 3, 'honest_noise_share_of_slots': 0.475}
 ```
 
+Terminal run from a fresh clone in a fresh Python 3.12 venv (`pytest` + pipeline; harmless scikit-learn `OptimizeWarning` lines not shown):
+
+![terminal run](docs/images/terminal-run.png)
+
 Files written: `reports/results.csv`, `reports/selection_frequency.csv`, `reports/leakage_drill.json`, `docs/images/results.png`.
 
 ## Layout
@@ -98,7 +102,7 @@ tests/                 pytest
 starter/               untouched course notebook + data
 ```
 
-## How this lab differs from my Labs 1 to 4
+## How this lab differs from my Labs 1 to 5
 
 | Lab | Topic | Question |
 |---|---|---|
@@ -106,4 +110,5 @@ starter/               untouched course notebook + data
 | 2 | Airflow | schedule training per tournament |
 | 3 | MLflow | track runs, register the best model |
 | 4 | TFDV | block bad data before training |
-| **5** | **Feature selection** | **which features to keep, picked without leakage** |
+| 5 | ELK | log and monitor model predictions |
+| **6** | **Feature selection** | **which features to keep, picked without leakage** |
