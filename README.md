@@ -60,7 +60,7 @@ git clone https://github.com/dheepakkaran/mlops-feature-selection-xg.git
 cd mlops-feature-selection-xg
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt    # scikit-learn 1.5.2, pandas 2.2.3, numpy 2.1.3, matplotlib 3.9.2, pytest 8.3.3
+pip install -r requirements.txt    # scikit-learn 1.5.2, scipy 1.14.1, pandas 2.2.3, numpy 2.1.3, matplotlib 3.9.2, pytest 8.3.3
 ```
 
 ## Run
@@ -85,7 +85,7 @@ l1_logreg    AUC 0.755  Brier 0.0746  feats 8
 leakage drill: {'leaky_auc': 0.7396, 'honest_auc': 0.727, 'leaky_picked_noise': 3, 'honest_noise_share_of_slots': 0.475}
 ```
 
-Terminal run from a fresh clone in a fresh Python 3.12 venv (`pytest` + pipeline; harmless scikit-learn `OptimizeWarning` lines not shown):
+Terminal run from a fresh clone in a fresh Python 3.12 venv (`pytest` + pipeline, no warnings):
 
 ![terminal run](docs/images/terminal-run.png)
 
